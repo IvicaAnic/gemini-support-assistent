@@ -17,7 +17,7 @@ app = FastAPI()
 
 # HINWEIS: Bitte ersetze den Platzhalter durch deinen echten Gemini API-Key
 # oder setze die Umgebungsvariable GEMINI_API_KEY im Terminal.
-#API_KEY = os.environ.get("GEMINI_API_KEY", "DEIN_GEMINI_API_KEY_HIER")
+# API_KEY = os.environ.get("GEMINI_API_KEY", "DEIN_GEMINI_API_KEY_HIER")
 client = genai.Client()
 
 DOKUMENTE_ORDNER = "support_dokumente"
@@ -198,7 +198,8 @@ Aufgaben:
 5. Falls die Information in keinem Dokument steht, sage das ehrlich und freundlich.
 """
 
-    modelle = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite"]
+    # Aktuelle Modelle verwenden (gemini-2.5-flash / gemini-2.5-flash-lite sind für neue Keys gesperrt -> 404)
+    modelle = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-pro"]
     letzter_fehler = None
 
     for modell_name in modelle:
