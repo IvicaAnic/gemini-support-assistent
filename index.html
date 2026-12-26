@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KI-Dokumenten- &amp; Support-Assistent (PDF, Excel, CSV, Word)</title>
+    <title>KI-Dokumenten- & Support-Assistent (PDF, Excel, CSV, Word)</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,203 +12,137 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
         body {
-            background-color: #f1f5f9;
+            background-color: #eef2f6;
             color: #1e293b;
             padding: 20px;
-            display: flex;
-            justify-content: center;
+            line-height: 1.5;
         }
         .container {
-            width: 100%;
-            max-width: 820px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+            max-width: 860px;
+            margin: 0 auto;
         }
-        /* NEUER HEADER AUS index_header_neue.html */
-        .hero-header {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        .profile-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: #f8fafc;
-            padding: 28px 32px;
-            border-radius: 14px;
-            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
         }
-        .hero-top {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 18px;
-            border-bottom: 1px solid #334155;
-            padding-bottom: 18px;
-            margin-bottom: 18px;
-        }
-        .hero-title {
-            margin: 0 0 6px 0;
-            font-size: clamp(1.45rem, 3vw, 1.85rem);
+        .profile-card h1 {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
             color: #ffffff;
         }
-        .hero-subtitle {
-            margin: 0;
-            font-size: clamp(0.92rem, 2vw, 1.05rem);
-            color: #38bdf8;
+        .profile-subtitle {
+            color: #93c5fd;
             font-weight: 600;
-        }
-        .contact-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            font-size: 0.92rem;
-        }
-        .contact-link {
-            color: #f8fafc;
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 8px 14px;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            word-break: break-word;
-            transition: background 0.2s;
-        }
-        .contact-link:hover {
-            background: rgba(255, 255, 255, 0.16);
-        }
-        .hero-profile-text {
-            margin: 0 0 16px 0;
             font-size: 0.95rem;
-            line-height: 1.6;
-            color: #e2e8f0;
+            margin-bottom: 16px;
         }
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 18px;
-        }
-        .tech-tag {
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #7dd3fc;
-            font-size: 0.78rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            max-width: 100%;
-        }
-        .badge-row {
+        .contact-badges {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            align-items: stretch;
+            margin-bottom: 16px;
         }
-        .badge-green {
-            background-color: #10b981;
-            color: #064e3b;
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 8px 14px;
+        .contact-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
             border-radius: 8px;
-            line-height: 1.4;
+            font-size: 0.85rem;
+            color: #e2e8f0;
         }
-        .badge-blue {
-            background-color: #3b82f6;
-            color: #ffffff;
+        .profile-bio {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .skill-tag {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #7dd3fc;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #065f46;
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
             font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .product-box {
+            background: linear-gradient(90deg, #1d4ed8, #2563eb);
+            border-radius: 10px;
+            padding: 12px 16px;
             font-size: 0.85rem;
-            padding: 8px 14px;
-            border-radius: 8px;
-            line-height: 1.4;
-        }
-        @media (max-width: 768px) {
-            body {
-                padding: 12px;
-            }
-            .hero-header {
-                padding: 20px 18px;
-                border-radius: 12px;
-            }
-            .hero-top {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 14px;
-            }
-            .contact-actions {
-                width: 100%;
-            }
-            .contact-link {
-                width: 100%;
-                justify-content: flex-start;
-            }
-            .badge-row {
-                flex-direction: column;
-            }
-            .badge-green, .badge-blue {
-                width: 100%;
-            }
-        }
-        @media (max-width: 420px) {
-            body {
-                padding: 8px;
-            }
-            .hero-header {
-                padding: 16px 14px;
-            }
-            .tech-tag {
-                font-size: 0.74rem;
-                padding: 3px 8px;
-            }
-        }
-        /* BESTEHENDE STYLES AUS index.html */
-        .card {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 20px 24px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-            border: 1px solid #e2e8f0;
+            color: #ffffff;
+            font-weight: 500;
         }
         .hero-banner {
             background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-            color: #ffffff;
+            color: white;
             text-align: center;
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18);
+            padding: 24px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 18px rgba(29, 78, 216, 0.2);
         }
-        .hero-banner h1 {
+        .hero-banner h2 {
             font-size: 1.5rem;
             margin-bottom: 6px;
         }
         .hero-banner p {
-            font-size: 0.95rem;
             color: #dbeafe;
+            font-size: 0.92rem;
         }
-        .section-title {
-            font-size: 1.1rem;
-            font-weight: 700;
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 16px;
             color: #0f172a;
-            margin-bottom: 14px;
         }
-        .filter-row {
+        .filter-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 640px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
         .filter-btn {
-            background: #ffffff;
+            padding: 10px 12px;
+            border-radius: 10px;
             border: 1px solid #cbd5e1;
-            color: #334155;
-            padding: 10px 8px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-        .filter-btn:hover {
             background: #f8fafc;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
         .filter-btn.active {
             background: #1e3a8a;
@@ -217,16 +151,16 @@
         }
         .mic-btn {
             width: 100%;
-            background: #dc2626;
-            color: #ffffff;
+            padding: 14px;
             border: none;
             border-radius: 10px;
-            padding: 15px;
-            font-size: 1.05rem;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.15s;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            transition: background 0.15s ease;
         }
         .mic-btn:hover {
             background: #b91c1c;
@@ -237,116 +171,129 @@
         }
         @keyframes pulse {
             0% { opacity: 1; }
-            50% { opacity: 0.7; }
+            50% { opacity: 0.75; }
             100% { opacity: 1; }
         }
-        .status-line {
+        .status-text {
             text-align: center;
-            font-size: 0.9rem;
-            color: #475569;
-            margin-bottom: 14px;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 12px;
         }
-        .text-input-row {
+        .input-row {
             display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: 18px;
         }
-        .text-input-row input {
+        .input-row input {
             flex: 1;
-            padding: 10px 14px;
+            padding: 12px 14px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.95rem;
+            outline: none;
         }
-        .text-input-row button {
-            background: #1d4ed8;
-            color: #ffffff;
+        .input-row input:focus {
+            border-color: #2563eb;
+        }
+        .ask-btn {
+            background: #2563eb;
+            color: white;
             border: none;
-            border-radius: 8px;
-            padding: 10px 18px;
+            border-radius: 10px;
+            padding: 0 22px;
             font-weight: 600;
+            font-size: 0.95rem;
             cursor: pointer;
+        }
+        .ask-btn:hover {
+            background: #1d4ed8;
         }
         .answer-box {
             background: #f8fafc;
-            border-left: 4px solid #1d4ed8;
-            border-top: 1px solid #e2e8f0;
-            border-right: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
             margin-bottom: 14px;
         }
         .answer-text {
-            font-size: 1rem;
-            line-height: 1.55;
+            font-size: 0.98rem;
             color: #0f172a;
             margin-bottom: 10px;
+            white-space: pre-line;
         }
         .source-badge {
             display: inline-block;
-            background: #dbeafe;
-            color: #1e40af;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 5px 10px;
+            border-radius: 8px;
             font-size: 0.82rem;
             font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
             cursor: pointer;
+        }
+        .source-badge:hover {
+            background: #dbeafe;
         }
         .tts-btn {
+            display: block;
             width: 100%;
-            background: #ffffff;
+            padding: 10px;
+            background: #f1f5f9;
             border: 1px solid #cbd5e1;
-            color: #1e293b;
-            padding: 9px;
-            border-radius: 8px;
+            border-radius: 10px;
+            color: #334155;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
+            margin-bottom: 20px;
         }
         .tts-btn:hover {
-            background: #f1f5f9;
+            background: #e2e8f0;
         }
-        .quick-title {
-            font-size: 0.95rem;
+        .samples-title {
+            font-size: 0.9rem;
             font-weight: 700;
             color: #334155;
-            margin: 16px 0 10px 0;
+            margin-bottom: 10px;
         }
-        .quick-list {
+        .sample-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-        .quick-btn {
+        .sample-btn {
             text-align: left;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             padding: 11px 14px;
-            border-radius: 8px;
-            font-size: 0.9rem;
+            border-radius: 10px;
+            font-size: 0.86rem;
             color: #1e293b;
             cursor: pointer;
-            transition: all 0.15s;
+            transition: all 0.15s ease;
         }
-        .quick-btn:hover {
+        .sample-btn:hover {
             background: #eff6ff;
             border-color: #93c5fd;
         }
-        .doc-header {
+        .docs-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .docs-header h3 {
+            margin-bottom: 0;
         }
         .upload-btn {
             background: #0f172a;
             color: #ffffff;
             border: none;
-            padding: 8px 14px;
+            padding: 9px 14px;
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -359,470 +306,392 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 14px;
+            padding: 11px 14px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-        .doc-item:hover, .doc-item.active-doc {
-            background: #eff6ff;
-            border-color: #3b82f6;
-        }
-        .doc-name {
-            font-weight: 600;
-            color: #1e3a8a;
-        }
-        .doc-meta {
-            font-size: 0.82rem;
-            color: #64748b;
-        }
-        /* Ausgelesene Datei-View */
-        .file-view-box {
-            margin-top: 16px;
-            border: 1px solid #93c5fd;
             border-radius: 10px;
+            font-size: 0.88rem;
+        }
+        .doc-item.highlighted {
+            background: #eff6ff;
+            border-color: #60a5fa;
+        }
+        .view-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+        }
+        .viewer-box {
+            margin-top: 16px;
             background: #f8fafc;
-            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 16px;
             display: none;
         }
-        .file-view-header {
+        .viewer-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
-            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
         }
-        .file-view-title {
+        .viewer-title {
             font-weight: 700;
+            font-size: 0.9rem;
             color: #1e3a8a;
-            font-size: 0.95rem;
         }
-        .file-view-close {
+        .close-btn {
             background: #e2e8f0;
             border: none;
             padding: 4px 10px;
             border-radius: 6px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
         }
-        .file-view-content {
-            max-height: 320px;
+        .viewer-content {
+            max-height: 280px;
             overflow-y: auto;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 12px;
-            font-family: Consolas, Monaco, "Courier New", monospace;
-            font-size: 0.88rem;
-            line-height: 1.55;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
             white-space: pre-wrap;
-            color: #1e293b;
-        }
-        .line-row {
-            display: block;
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-        .line-highlight {
-            background-color: #fef08a;
-            border-left: 4px solid #eab308;
-            font-weight: 700;
-            color: #0f172a;
+            color: #334155;
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <!-- KOPFBEREICH: KURZPROFIL, KONTAKT & ANGEBOT (aus index_header_neue.html) -->
-    <header class="hero-header">
-        <div class="hero-top">
+    <div class="container">
+        <!-- Profil-Header -->
+        <div class="profile-card">
+            <h1>Ivica Anic</h1>
+            <div class="profile-subtitle">Softwareentwickler &amp; KI-Spezialist • 25 Jahre Software-Ingenieur • 3 Jahre KI-Entwickler</div>
+            <div class="contact-badges">
+                <span class="contact-badge">📱 Handy: <strong>+4915235862002</strong></span>
+                <span class="contact-badge">📧 <strong>delfa.anic@gmail.com</strong></span>
+            </div>
+            <p class="profile-bio">
+                <strong>Kurzprofil:</strong> Erfahrener IT-Spezialist und Software-Architekt mit über 20 Jahren Praxiserfahrung in der Full-Stack-Entwicklung, Systemintegration und Qualitätssicherung unternehmenskritischer IT-Systeme. Spezialisiert auf die nahtlose Integration von KI-Sprachassistenten in bestehende Unternehmenslandschaften, skalierbare Backend- und Datenarchitekturen, automatisierte Qualitätssicherung sowie stabile Cloud-Infrastrukturen und Systemadministration.
+            </p>
+            <div class="skills-wrap">
+                <span class="skill-tag">Google Gemini AI &amp; Sprachassistenten</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">C / C++</span>
+                <span class="skill-tag">Java (Spring Boot, Quarkus)</span>
+                <span class="skill-tag">.NET / C#</span>
+                <span class="skill-tag">Angular &amp; React</span>
+                <span class="skill-tag">Automatisierte Tests, Swagger &amp; Postman</span>
+                <span class="skill-tag">Big Data &amp; Snowflake</span>
+                <span class="skill-tag">Apache Kafka &amp; MQTT</span>
+                <span class="skill-tag">Informatica ETL &amp; SSIS</span>
+                <span class="skill-tag">SQL Server &amp; Stored Procedures</span>
+                <span class="skill-tag">Oracle PL/SQL</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">Linux-Administration &amp; Troubleshooting</span>
+                <span class="skill-tag">Windows, Active Directory &amp; DHCP</span>
+                <span class="skill-tag">AWS, Azure, Kubernetes &amp; Docker</span>
+                <span class="skill-tag">Terraform</span>
+                <span class="skill-tag">CI/CD-Pipelines (Jenkins &amp; GitHub Actions)</span>
+            </div>
             <div>
-                <h1 class="hero-title">Ivica Anic</h1>
-                <p class="hero-subtitle">
-                    Softwareentwickler &amp; KI-Spezialist &bull; 25 Jahre Software-Ingenieur &bull; 3 Jahre KI-Entwickler
-                </p>
+                <span class="status-badge">✅ Verfügbar ab sofort: Festanstellung oder Freelancer</span>
             </div>
-
-            <div class="contact-actions">
-                <a href="tel:+4915235862002" class="contact-link">📱 Handy: <strong>+4915235862002</strong></a>
-                <a href="mailto:delfa.anic@gmail.com?subject=Anfrage%20KI-Sprachassistent%20/%20Projekt" class="contact-link">📧 <strong>delfa.anic@gmail.com</strong></a>
+            <div class="product-box">
+                🚀 <strong>Produktangebot:</strong> Google Gemini Sprachassistent &amp; KI-Dokumenten-Assistent – Integration &amp; Anpassung in bestehende IT-Landschaften für automatisierten 24/7-Support
             </div>
         </div>
 
-        <!-- KURZPROFIL -->
-        <p class="hero-profile-text">
-            <strong>Kurzprofil:</strong> Erfahrener IT-Spezialist und Software-Architekt mit über 20 Jahren Praxiserfahrung in der Full-Stack-Entwicklung, Systemintegration und Qualitätssicherung unternehmenskritischer IT-Systeme. Spezialisiert auf die nahtlose Integration von KI-Sprachassistenten in bestehende Unternehmenslandschaften, skalierbare Backend- und Datenarchitekturen, automatisierte Qualitätssicherung sowie stabile Cloud-Infrastrukturen und Systemadministration.
-        </p>
-
-        <!-- TECH-STACK -->
-        <div class="tech-tags">
-            <span class="tech-tag">Google Gemini AI &amp; Sprachassistenten</span>
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">C / C++</span>
-            <span class="tech-tag">Java (Spring Boot, Quarkus)</span>
-            <span class="tech-tag">.NET / C#</span>
-            <span class="tech-tag">Angular &amp; React</span>
-            <span class="tech-tag">Automatisierte Tests, Swagger &amp; Postman</span>
-            <span class="tech-tag">Big Data &amp; Snowflake</span>
-            <span class="tech-tag">Apache Kafka &amp; MQTT</span>
-            <span class="tech-tag">Informatica ETL &amp; SSIS</span>
-            <span class="tech-tag">SQL Server &amp; Stored Procedures</span>
-            <span class="tech-tag">Oracle PL/SQL</span>
-            <span class="tech-tag">PostgreSQL</span>
-            <span class="tech-tag">Linux-Administration &amp; Troubleshooting</span>
-            <span class="tech-tag">Windows, Active Directory &amp; DHCP</span>
-            <span class="tech-tag">AWS, Azure, Kubernetes &amp; Docker</span>
-            <span class="tech-tag">Terraform</span>
-            <span class="tech-tag">CI/CD-Pipelines (Jenkins &amp; GitHub Actions)</span>
+        <!-- Haupt-Banner -->
+        <div class="hero-banner">
+            <h2>📂 KI-Multi-Dokumenten-Assistent</h2>
+            <p>Durchsucht gleichzeitig PDF, Excel (.xlsx), CSV &amp; Word (.docx) per Sprache</p>
         </div>
 
-        <div class="badge-row">
-            <span class="badge-green">
-                ✅ Verfügbar ab sofort: Festanstellung oder Freelancer
-            </span>
-            <span class="badge-blue">
-                🚀 Produktangebot: Google Gemini Sprachassistent &amp; KI-Dokumenten-Assistent – Integration &amp; Anpassung in bestehende IT-Landschaften für automatisierten 24/7-Support
-            </span>
-        </div>
-    </header>
-
-    <!-- Header Banner -->
-    <div class="hero-banner">
-        <h1>📂 KI-Multi-Dokumenten-Assistent</h1>
-        <p>Durchsucht gleichzeitig PDF, Excel (.xlsx), CSV &amp; Word (.docx) per Sprache</p>
-    </div>
-
-    <!-- 1. Frage stellen -->
-    <div class="card">
-        <div class="section-title">1. Frage per Sprache oder Klick stellen</div>
-
-        <div class="filter-row">
-            <button class="filter-btn active" data-filter="alle" onclick="setzeFilter('alle', this)">Alle Dateien</button>
-            <button class="filter-btn" data-filter="pdf" onclick="setzeFilter('pdf', this)">📄 Nur PDF</button>
-            <button class="filter-btn" data-filter="excel" onclick="setzeFilter('excel', this)">📊 Excel / CSV</button>
-            <button class="filter-btn" data-filter="word" onclick="setzeFilter('word', this)">📝 Nur Word</button>
-        </div>
-
-        <button id="mic-btn" class="mic-btn" onclick="toggleAufnahme()">🎙 Hier tippen &amp; Frage stellen</button>
-        <div id="status-line" class="status-line">Bereit – Fragen Sie nach Preisen, Notdiensten, Arbeitsanweisungen oder PDF-Inhalten.</div>
-
-        <div class="text-input-row">
-            <input type="text" id="text-frage" placeholder="Oder Frage hier eintippen..." onkeydown="if(event.key==='Enter') sendeTextFrage()">
-            <button onclick="sendeTextFrage()">Fragen</button>
-        </div>
-
-        <div class="answer-box">
-            <div id="answer-text" class="answer-text">Guten Tag! Ich durchsuche Ihre PDF-, Excel-, CSV- und Word-Dateien. Was möchten Sie wissen?</div>
-            <div id="source-info" style="display:none;"></div>
-            <button class="tts-btn" onclick="vorlesen()">🔊 Antwort nochmal vorlesen</button>
-        </div>
-
-        <div class="quick-title">⚡ Schnell-Testfragen (aus den Beispiel-Dateien):</div>
-        <div class="quick-list">
-            <button class="quick-btn" onclick="schnellFrage('Was kosten Bremsbeläge für die Vorderachse und sind sie auf Lager?', 'excel')">
-                📊 <strong>Excel-Test:</strong> „Was kosten Bremsbeläge für die Vorderachse und sind sie auf Lager?“
-            </button>
-            <button class="quick-btn" onclick="schnellFrage('Wer hat am Wochenende Notdienst für Heizung und Sanitär?', 'excel')">
-                📑 <strong>CSV-Test:</strong> „Wer hat am Wochenende Notdienst für Heizung und Sanitär?“
-            </button>
-            <button class="quick-btn" onclick="schnellFrage('Wann finden Hausbesuche von Dr. Weber statt?', 'word')">
-                📝 <strong>Word-Test:</strong> „Wann finden Hausbesuche von Dr. Weber statt?“
-            </button>
-        </div>
-    </div>
-
-    <!-- 2. Geladene Firmendokumente + Ausgelesene Datei-View -->
-    <div class="card">
-        <div class="doc-header">
-            <div class="section-title" style="margin-bottom:0;">2. Geladene Firmendokumente (<span id="doc-count">0</span>)</div>
-            <div>
-                <input type="file" id="file-upload" accept=".pdf,.xlsx,.csv,.docx" style="display:none;" onchange="dateiHochladen(this)">
-                <button class="upload-btn" onclick="document.getElementById('file-upload').click()">➕ Datei hinzufügen</button>
+        <!-- Frage & Antwort Bereich -->
+        <div class="card">
+            <h3>1. Frage per Sprache oder Klick stellen</h3>
+            <div class="filter-grid">
+                <button type="button" class="filter-btn active" data-filter="alle" onclick="setFilter(this, 'alle')">Alle Dateien</button>
+                <button type="button" class="filter-btn" data-filter="pdf" onclick="setFilter(this, 'pdf')">📄 Nur PDF</button>
+                <button type="button" class="filter-btn" data-filter="excel" onclick="setFilter(this, 'excel')">📊 Excel / CSV</button>
+                <button type="button" class="filter-btn" data-filter="word" onclick="setFilter(this, 'word')">📝 Nur Word</button>
             </div>
-        </div>
 
-        <div id="doc-list" class="doc-list"></div>
+            <button type="button" id="micBtn" class="mic-btn" onclick="toggleVoice()">🎙 Hier tippen &amp; Frage stellen</button>
+            <div id="statusText" class="status-text">Bereit – Fragen Sie nach Preisen, Notdiensten, Arbeitsanweisungen oder PDF-Inhalten.</div>
 
-        <!-- Datei-View für ausgelesenen Text & Response-Fundstelle -->
-        <div id="file-view-box" class="file-view-box">
-            <div class="file-view-header">
-                <div id="file-view-title" class="file-view-title">📄 Ausgelesene Datei-Ansicht</div>
-                <button class="file-view-close" onclick="schliesseDateiView()">✕ Schließen</button>
+            <div class="input-row">
+                <input type="text" id="questionInput" placeholder="Oder Frage hier eintippen..." onkeypress="if(event.key==='Enter') sendTextQuestion()">
+                <button type="button" class="ask-btn" onclick="sendTextQuestion()">Fragen</button>
             </div>
-            <div id="file-view-content" class="file-view-content"></div>
-        </div>
-    </div>
-</div>
 
-<script>
-    let aktiverFilter = "alle";
-    let letzteAntwort = "Guten Tag! Ich durchsuche Ihre PDF-, Excel-, CSV- und Word-Dateien. Was möchten Sie wissen?";
-    let aktuellGeoeffneteDatei = "";
-
-    // Audio-Aufnahme Variablen (WAV-Encoder für SpeechRecognition)
-    let audioContext = null;
-    let mediaStream = null;
-    let scriptProcessor = null;
-    let audioChunks = [];
-    let istAufnahme = false;
-
-    function setzeFilter(filter, btnEl) {
-        aktiverFilter = filter;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        if (btnEl) {
-            btnEl.classList.add("active");
-        } else {
-            const target = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
-            if (target) target.classList.add("active");
-        }
-    }
-
-    async function ladeDokumenteListe() {
-        try {
-            const res = await fetch("/dokumente");
-            const data = await res.json();
-            const liste = document.getElementById("doc-list");
-            const count = document.getElementById("doc-count");
-            count.innerText = data.dokumente.length;
-
-            liste.innerHTML = data.dokumente.map(doc => `
-                <div class="doc-item ${aktuellGeoeffneteDatei === doc.name ? 'active-doc' : ''}" onclick="zeigeDateiView('${doc.name.replace(/'/g, "\\'")}')">
-                    <div>
-                        <span class="doc-name">📄 ${doc.name}</span>
-                        <span class="doc-meta">(${doc.typ} – ${doc.info})</span>
-                    </div>
-                    <span class="doc-meta">👁 Inhalt anzeigen</span>
+            <div class="answer-box">
+                <div id="answerText" class="answer-text">Guten Tag! Ich durchsuche Ihre PDF-, Excel-, CSV- und Word-Dateien. Was möchten Sie wissen?</div>
+                <div id="sourceContainer" style="display: none;">
+                    <span id="sourceBadge" class="source-badge" onclick="openCurrentSource()"></span>
                 </div>
-            `).join("");
-        } catch (e) {
-            console.error("Fehler beim Laden der Dokumentenliste:", e);
-        }
-    }
+            </div>
 
-    async function dateiHochladen(input) {
-        if (!input.files || !input.files[0]) return;
-        const formData = new FormData();
-        formData.append("file", input.files[0]);
+            <button type="button" class="tts-btn" onclick="speakAnswer()">🔊 Antwort nochmal vorlesen</button>
 
-        document.getElementById("status-line").innerText = "Lade Datei hoch...";
-        const res = await fetch("/upload", { method: "POST", body: formData });
-        const data = await res.json();
-        document.getElementById("status-line").innerText = data.message || "Fertig.";
-        input.value = "";
-        await ladeDokumenteListe();
-        if (data.status === "ok" && input.files.length === 0) {
-            // Optional direkt anzeigen
-        }
-    }
+            <div class="samples-title">⚡ Schnell-Testfragen (aus den Beispiel-Dateien):</div>
+            <div class="sample-list">
+                <button type="button" class="sample-btn" onclick="askSample('Was kosten Bremsbeläge für die Vorderachse und sind sie auf Lager?', 'excel')">
+                    📊 <strong>Excel-Test:</strong> „Was kosten Bremsbeläge für die Vorderachse und sind sie auf Lager?“
+                </button>
+                <button type="button" class="sample-btn" onclick="askSample('Wer hat am Wochenende Notdienst für Heizung und Sanitär?', 'excel')">
+                    📑 <strong>CSV-Test:</strong> „Wer hat am Wochenende Notdienst für Heizung und Sanitär?“
+                </button>
+                <button type="button" class="sample-btn" onclick="askSample('Wann finden Hausbesuche von Dr. Weber statt?', 'word')">
+                    📝 <strong>Word-Test:</strong> „Wann finden Hausbesuche von Dr. Weber statt?“
+                </button>
+                <button type="button" class="sample-btn" onclick="askSample('Wie entkalke ich die Kaffeemaschine und welcher Entkalker wird empfohlen?', 'pdf')">
+                    📄 <strong>PDF-Test:</strong> „Wie entkalke ich die Kaffeemaschine und welcher Entkalker wird empfohlen?“
+                </button>
+            </div>
+        </div>
 
-    function schnellFrage(frage, filter) {
-        setzeFilter(filter, null);
-        document.getElementById("text-frage").value = frage;
-        sendeTextFrage();
-    }
+        <!-- Dokumenten-Übersicht & Upload -->
+        <div class="card">
+            <div class="docs-header">
+                <h3>2. Geladene Firmendokumente (<span id="docCount">0</span>)</h3>
+                <input type="file" id="fileInput" accept=".pdf,.xlsx,.csv,.docx" style="display: none;" onchange="uploadFile()">
+                <button type="button" class="upload-btn" onclick="document.getElementById('fileInput').click()">➕ Datei hinzufügen</button>
+            </div>
 
-    async function sendeTextFrage() {
-        const input = document.getElementById("text-frage");
-        const frage = input.value.trim();
-        if (!frage) return;
+            <div id="docList" class="doc-list"></div>
 
-        document.getElementById("status-line").innerText = `Suche nach: „${frage}“ ...`;
-        document.getElementById("answer-text").innerText = "Durchsuche Dokumente...";
-        document.getElementById("source-info").style.display = "none";
+            <div id="viewerBox" class="viewer-box">
+                <div class="viewer-header">
+                    <span id="viewerTitle" class="viewer-title">📄 Ausgelesene Datei-Ansicht</span>
+                    <button type="button" class="close-btn" onclick="closeViewer()">✕ Schließen</button>
+                </div>
+                <div id="viewerContent" class="viewer-content"></div>
+            </div>
+        </div>
+    </div>
 
-        try {
-            const res = await fetch("/ask-text", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ frage: frage, typ_filter: aktiverFilter })
-            });
-            const data = await res.json();
-            verarbeiteAntwort(data);
-        } catch (err) {
-            document.getElementById("answer-text").innerText = "Verbindungsfehler zum Server.";
-        }
-    }
+    <script>
+        let currentFilter = 'alle';
+        let currentSourceFile = '';
+        let currentSourceLocation = '';
+        let lastAnswerText = 'Guten Tag! Ich durchsuche Ihre PDF-, Excel-, CSV- und Word-Dateien. Was möchten Sie wissen?';
+        let recognition = null;
+        let isRecording = false;
 
-    function verarbeiteAntwort(data) {
-        document.getElementById("status-line").innerText = data.text ? `Frage: „${data.text}“` : "Bereit";
-        letzteAntwort = data.answer || "";
-        document.getElementById("answer-text").innerText = letzteAntwort;
-
-        const sourceDiv = document.getElementById("source-info");
-        if (data.quelle && data.quelle.datei) {
-            const q = data.quelle;
-            sourceDiv.style.display = "block";
-            sourceDiv.innerHTML = `<span class="source-badge" onclick="zeigeDateiView('${q.datei.replace(/'/g, "\\'")}', '${(q.fundstelle || '').replace(/'/g, "\\'")}', '${(q.auszug || '').replace(/'/g, "\\'")}')">
-                📌 Quelle: ${q.datei} (${q.fundstelle || q.typ}) – Im Datei-View anzeigen
-            </span>`;
-
-            // Öffnet automatisch die Datei-View und markiert die Fundstelle / Response-Text
-            zeigeDateiView(q.datei, q.fundstelle || "", q.auszug || "");
-        } else {
-            sourceDiv.style.display = "none";
+        function setFilter(btn, filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) {
+                btn.classList.add('active');
+            } else {
+                const target = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+                if (target) target.classList.add('active');
+            }
         }
 
-        vorlesen();
-    }
+        function askSample(frage, filter = 'alle') {
+            setFilter(null, filter);
+            document.getElementById('questionInput').value = frage;
+            sendTextQuestion();
+        }
 
-    async function zeigeDateiView(dateiname, fundstelle = "", relevanterAuszug = "") {
-        if (!dateiname) return;
-        aktuellGeoeffneteDatei = dateiname;
-        ladeDokumenteListe();
+        async function sendTextQuestion() {
+            const input = document.getElementById('questionInput');
+            const frage = input.value.trim();
+            if (!frage) return;
 
-        const box = document.getElementById("file-view-box");
-        const title = document.getElementById("file-view-title");
-        const content = document.getElementById("file-view-content");
+            document.getElementById('statusText').innerText = `Frage: „${frage}“ – Suche in Dokumenten...`;
+            document.getElementById('answerText').innerText = '⏳ KI durchsucht die Dokumente...';
+            document.getElementById('sourceContainer').style.display = 'none';
 
-        title.innerText = `📄 Ausgelesene Datei: ${dateiname}` + (fundstelle ? ` | Fundstelle: ${fundstelle}` : "");
-        content.innerText = "Lese Dokumentinhalt...";
-        box.style.display = "block";
+            try {
+                const res = await fetch('/ask-text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ frage: frage, typ_filter: currentFilter })
+                });
+                const data = await res.json();
+                handleApiResponse(data, frage);
+            } catch (err) {
+                document.getElementById('statusText').innerText = 'Fehler bei der Verbindung zum Server.';
+                document.getElementById('answerText').innerText = 'Verbindungsfehler: ' + err.message;
+            }
+        }
 
-        try {
-            const res = await fetch(`/dokument/${encodeURIComponent(dateiname)}`);
-            const data = await res.json();
-            if (data.status !== "ok") {
-                content.innerText = data.inhalt;
+        function handleApiResponse(data, originalFrage) {
+            const angezeigteFrage = data.text || originalFrage;
+            document.getElementById('statusText').innerText = `Frage: „${angezeigteFrage}“`;
+            lastAnswerText = data.answer || 'Keine Antwort erhalten.';
+            document.getElementById('answerText').innerText = lastAnswerText;
+
+            if (data.quelle && data.quelle.datei) {
+                currentSourceFile = data.quelle.datei;
+                currentSourceLocation = data.quelle.fundstelle || '';
+                const badge = document.getElementById('sourceBadge');
+                badge.innerText = `📌 Quelle: ${currentSourceFile}${currentSourceLocation ? ' (' + currentSourceLocation + ')' : ''} – Im Datei-View anzeigen`;
+                document.getElementById('sourceContainer').style.display = 'block';
+                highlightDocItem(currentSourceFile);
+            } else {
+                document.getElementById('sourceContainer').style.display = 'none';
+            }
+
+            speakAnswer();
+        }
+
+        function speakAnswer() {
+            if (!('speechSynthesis' in window) || !lastAnswerText) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(lastAnswerText);
+            utterance.lang = 'de-DE';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleVoice() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert('Ihr Browser unterstützt keine direkte Spracherkennung. Bitte nutzen Sie Chrome oder Edge.');
                 return;
             }
 
-            const zeilen = data.inhalt.split("\n");
-            const suchFundstelle = fundstelle.trim().toLowerCase();
-            const suchAuszug = relevanterAuszug.trim().toLowerCase();
-
-            let ersterTrefferGesetzt = false;
-            content.innerHTML = zeilen.map(zeile => {
-                const escaped = zeile
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;");
-
-                const zLower = zeile.toLowerCase();
-                const matchFundstelle = suchFundstelle && zLower.includes(suchFundstelle);
-                const matchAuszug = suchAuszug && suchAuszug.length > 5 && (zLower.includes(suchAuszug) || suchAuszug.includes(zLower.replace(/^zeile \d+:\s*|absatz \d+:\s*/i, "")));
-
-                if (matchFundstelle || matchAuszug) {
-                    const idAttr = !ersterTrefferGesetzt ? 'id="treffer-zeile"' : "";
-                    ersterTrefferGesetzt = true;
-                    return `<span ${idAttr} class="line-row line-highlight">${escaped}</span>`;
-                }
-                return `<span class="line-row">${escaped}</span>`;
-            }).join("");
-
-            const trefferEl = document.getElementById("treffer-zeile");
-            if (trefferEl) {
-                trefferEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
             }
-        } catch (err) {
-            content.innerText = "Fehler beim Laden des Datei-Inhalts.";
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'de-DE';
+            recognition.interimResults = false;
+
+            const micBtn = document.getElementById('micBtn');
+            const statusText = document.getElementById('statusText');
+
+            recognition.onstart = () => {
+                isRecording = true;
+                micBtn.classList.add('recording');
+                micBtn.innerText = '⏹ Aufnahme läuft... (Sprechen Sie jetzt)';
+                statusText.innerText = 'Ich höre zu...';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('questionInput').value = transcript;
+                sendTextQuestion();
+            };
+
+            recognition.onerror = (event) => {
+                statusText.innerText = 'Spracherkennung abgebrochen: ' + event.error;
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                micBtn.classList.remove('recording');
+                micBtn.innerText = '🎙 Hier tippen & Frage stellen';
+            };
+
+            recognition.start();
         }
-    }
 
-    function schliesseDateiView() {
-        aktuellGeoeffneteDatei = "";
-        document.getElementById("file-view-box").style.display = "none";
-        ladeDokumenteListe();
-    }
-
-    function vorlesen() {
-        if (!("speechSynthesis" in window) || !letzteAntwort) return;
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(letzteAntwort);
-        utterance.lang = "de-DE";
-        window.speechSynthesis.speak(utterance);
-    }
-
-    async function toggleAufnahme() {
-        const btn = document.getElementById("mic-btn");
-        if (!istAufnahme) {
+        async function loadDocuments() {
             try {
-                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                audioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
-                const source = audioContext.createMediaStreamSource(mediaStream);
-                scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
-                audioChunks = [];
+                const res = await fetch('/dokumente');
+                const data = await res.json();
+                const docs = data.dokumente || [];
+                document.getElementById('docCount').innerText = docs.length;
 
-                scriptProcessor.onaudioprocess = e => {
-                    if (!istAufnahme) return;
-                    audioChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
-                };
+                const list = document.getElementById('docList');
+                list.innerHTML = '';
 
-                source.connect(scriptProcessor);
-                scriptProcessor.connect(audioContext.destination);
+                docs.forEach(doc => {
+                    let icon = '📄';
+                    if (doc.typ === 'Excel') icon = '📊';
+                    else if (doc.typ === 'CSV') icon = '📑';
+                    else if (doc.typ === 'Word') icon = '📝';
 
-                istAufnahme = true;
-                btn.classList.add("recording");
-                btn.innerText = "⏹ Aufnahme läuft... (Hier tippen zum Senden)";
-                document.getElementById("status-line").innerText = "Ich höre zu...";
+                    const div = document.createElement('div');
+                    div.className = 'doc-item';
+                    div.dataset.filename = doc.name;
+                    div.innerHTML = `
+                        <div>
+                            ${icon} <strong>${doc.name}</strong> <span style="color:#64748b;">(${doc.typ} – ${doc.info})</span>
+                        </div>
+                        <button type="button" class="view-btn" onclick="viewDocument('${doc.name}')">👁 Inhalt anzeigen</button>
+                    `;
+                    list.appendChild(div);
+                });
             } catch (err) {
-                alert("Mikrofon-Zugriff nicht möglich: " + err.message);
+                console.error('Fehler beim Laden der Dokumente:', err);
             }
-        } else {
-            istAufnahme = false;
-            btn.classList.remove("recording");
-            btn.innerText = "🎙 Hier tippen & Frage stellen";
-            document.getElementById("status-line").innerText = "Verarbeite Sprache...";
+        }
 
-            if (scriptProcessor) scriptProcessor.disconnect();
-            if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+        function highlightDocItem(filename) {
+            document.querySelectorAll('.doc-item').forEach(el => {
+                if (el.dataset.filename === filename) {
+                    el.classList.add('highlighted');
+                } else {
+                    el.classList.remove('highlighted');
+                }
+            });
+        }
 
-            const wavBlob = encodeWAV(audioChunks, audioContext ? audioContext.sampleRate : 16000);
-            if (audioContext) audioContext.close();
+        function openCurrentSource() {
+            if (currentSourceFile) {
+                viewDocument(currentSourceFile, currentSourceLocation);
+            }
+        }
+
+        async function viewDocument(filename, fundstelle = '') {
+            try {
+                const res = await fetch('/dokument/' + encodeURIComponent(filename));
+                const data = await res.json();
+                const viewerBox = document.getElementById('viewerBox');
+                const viewerTitle = document.getElementById('viewerTitle');
+                const viewerContent = document.getElementById('viewerContent');
+
+                viewerTitle.innerText = `📄 Ausgelesene Datei: ${filename}${fundstelle ? ' | Fundstelle: ' + fundstelle : ''}`;
+                viewerContent.innerText = data.inhalt || 'Kein Inhalt verfügbar.';
+                viewerBox.style.display = 'block';
+                viewerBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                highlightDocItem(filename);
+            } catch (err) {
+                alert('Fehler beim Laden des Dateiinhalts.');
+            }
+        }
+
+        function closeViewer() {
+            document.getElementById('viewerBox').style.display = 'none';
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files.length) return;
 
             const formData = new FormData();
-            formData.append("file", wavBlob, "frage.wav");
+            formData.append('file', fileInput.files[0]);
+
+            document.getElementById('statusText').innerText = 'Datei wird hochgeladen...';
 
             try {
-                const res = await fetch(`/transcribe?typ_filter=${encodeURIComponent(aktiverFilter)}`, {
-                    method: "POST",
+                const res = await fetch('/upload', {
+                    method: 'POST',
                     body: formData
                 });
                 const data = await res.json();
-                verarbeiteAntwort(data);
+                document.getElementById('statusText').innerText = data.message || 'Upload abgeschlossen.';
+                fileInput.value = '';
+                loadDocuments();
             } catch (err) {
-                document.getElementById("status-line").innerText = "Fehler bei der Sprachübertragung.";
+                document.getElementById('statusText').innerText = 'Fehler beim Hochladen.';
             }
         }
-    }
 
-    function encodeWAV(chunks, sampleRate) {
-        let totalLength = chunks.reduce((acc, c) => acc + c.length, 0);
-        let buffer = new ArrayBuffer(44 + totalLength * 2);
-        let view = new DataView(buffer);
-
-        const writeString = (offset, str) => {
-            for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-        };
-
-        writeString(0, "RIFF");
-        view.setUint32(4, 36 + totalLength * 2, true);
-        writeString(8, "WAVE");
-        writeString(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeString(36, "data");
-        view.setUint32(40, totalLength * 2, true);
-
-        let offset = 44;
-        for (let chunk of chunks) {
-            for (let i = 0; i < chunk.length; i++, offset += 2) {
-                let s = Math.max(-1, Math.min(1, chunk[i]));
-                view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-            }
-        }
-        return new Blob([view], { type: "audio/wav" });
-    }
-
-    // Initial laden
-    ladeDokumenteListe();
-</script>
+        window.addEventListener('DOMContentLoaded', loadDocuments);
+    </script>
 </body>
 </html>
