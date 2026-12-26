@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+google-genai
+SpeechRecognition
+pypdf
+openpyxl
+python-docx
+reportlab
